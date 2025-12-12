@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Daftar Pelanggan</h2>
+    <a href="{{ url_for('pelanggan_add') }}" class="btn btn-success">+ Tambah Pelanggan</a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Nama</th>
+                    <th>Telepon</th>
+                    <th>Alamat</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for customer in customers %}
+                <tr>
+                    <td>{{ customer.nama or customer.name or '-' }}</td>
+                    <td>{{ customer.telepon or customer.phone or customer.mobile or '-' }}</td>
+                    <td>{{ customer.alamat or customer.address or '-' }}</td>
+                    <td>
+                        <a href="{{ url_for('pelanggan_edit', id=customer._id) }}"
+                            class="btn btn-warning btn-sm">Edit</a>
+                        <a href="{{ url_for('pelanggan_delete', id=customer._id) }}" class="btn btn-danger btn-sm"
+                            onclick="return confirm('Yakin ingin menghapus?')">Hapus</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" class="text-center">Belum ada data pelanggan.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

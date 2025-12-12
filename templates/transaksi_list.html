@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Daftar Transaksi</h2>
+    <a href="{{ url_for('transaksi_add') }}" class="btn btn-primary">+ Buat Transaksi</a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Waktu</th>
+                    <th>Pelanggan</th>
+                    <th>Produk</th>
+                    <th>Jumlah</th>
+                    <th>Total Harga</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for transaction in transactions %}
+                <tr>
+                    <td>{{ transaction.tanggal or transaction.date or '-' }}</td>
+                    <td>{{ transaction.pelanggan_nama or transaction.customer_name or transaction.customer or '-' }}
+                    </td>
+                    <td>{{ transaction.produk_nama or transaction.product_name or transaction.product or '-' }}</td>
+                    <td>{{ transaction.jumlah or transaction.qty or transaction.quantity or 0 }}</td>
+                    <td>Rp {{ "{:,.0f}".format(transaction.total_harga if transaction.total_harga is defined else
+                        transaction.total if transaction.total is defined else transaction.total_price if
+                        transaction.total_price is defined else 0) }}</td>
+                    <td>
+                        <a href="{{ url_for('transaksi_delete', id=transaction._id) }}" class="btn btn-danger btn-sm"
+                            onclick="return confirm('Yakin ingin menghapus?')">Hapus</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center">Belum ada transaksi.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
